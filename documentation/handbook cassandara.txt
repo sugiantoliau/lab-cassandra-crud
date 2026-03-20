@@ -1,0 +1,109 @@
+https://github.com/sugiantoliau/lab-cassandra-crud
+https://github.com/sugiantoliau/lab-cassandra-crud.git
+
+Displays the IP address and port of the Cassandra node you are currently connected to.
+
+show host
+
+
+Shows the specific versions of the Cassandra binary, the CQL spec, and the native protocol being used
+
+show version
+
+
+Creates a new data container with a "SimpleStrategy" (for single data centers) and sets a replication factor of 3 (copies data to 3 nodes).
+
+CREATE KEYSPACE training  
+WITH replication = {'class':'SimpleStrategy', 'replication_factor' : 3};
+
+
+Lists all available keyspaces (containers for tables) in the current cluster.
+
+describe keyspaces
+
+
+Outputs the full CREATE statement and settings for the specific "training" keyspace.
+
+describe training
+
+
+Lists all tables existing within the currently active keyspace.
+
+describe tables
+
+
+
+Updates the keyspace settings, in this case changing the strategy to "NetworkTopologyStrategy" for multi-data center support.
+
+ALTER KEYSPACE training
+WITH replication = {'class': 'NetworkTopologyStrategy'};
+
+
+
+Sets the active context to the "training" keyspace so you don't have to type the prefix for every command.
+
+use training;
+
+
+Defines a new table structure with a required PRIMARY KEY (movie_id) to uniquely identify and distribute data.
+
+CREATE TABLE movies(
+movie_id int PRIMARY KEY,
+movie_name text,
+year_of_release int
+);
+
+
+Modifies the existing table structure by adding a new column named "genre."
+
+ALTER TABLE movies
+ADD genre text;
+
+
+Adds a new row of data to the table for a specific movie.
+
+INSERT into movies(movie_id, movie_name, year_of_release)
+VALUES (1,'Toy Story',1995);
+
+Retrieves and displays every row and column currently stored in the table.
+select * from movies;
+
+Adds a new row of data to the table for a specific movie.
+
+INSERT into movies(movie_id, movie_name, year_of_release)
+VALUES (2,'Jumanji',1995);
+
+INSERT into movies(movie_id, movie_name, year_of_release)
+VALUES (3,'Heat',1995);
+
+INSERT into movies(movie_id, movie_name, year_of_release)
+VALUES (4,'Scream',1995);
+
+INSERT into movies(movie_id, movie_name, year_of_release)
+VALUES (5,'Fargo',1996);
+
+Performs a filtered search; in Cassandra, you must usually filter by the Primary Key for efficiency.
+select movie_name from movies where movie_id = 1;
+
+Modifies a specific column value for a single record identified by its ID.
+UPDATE movies
+SET year_of_release = 1996
+WHERE movie_id = 4;
+
+Removes a specific row from the table based on the Primary Key.
+
+DELETE from movies
+WHERE movie_id = 5;
+
+
+Completely removes the table schema and its data from the keyspace.
+
+drop table movies;
+
+
+Permanently deletes the keyspace and all tables/data contained within it.
+
+drop keyspace training;
+
+
+
